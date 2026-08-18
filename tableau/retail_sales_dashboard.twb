@@ -1,0 +1,97 @@
+<?xml version="1.0" ?>
+<workbook xmlns:user="http://www.tableausoftware.com/xml/user" original-version="18.1" source-build="2023.2.0 (20232.23.0612.0430)" version="18.1">
+  <preferences/>
+  <datasources>
+    <datasource caption="Retail Sales Cleaned" inline="true" name="federated.retail_sales" version="18.1">
+      <connection class="federated">
+        <named-connections>
+          <named-connection caption="retail_sales" name="textscan.retail_sales">
+            <connection class="textscan" directory="../data" filename="retail_sales.csv" password="" server=""/>
+          </named-connection>
+        </named-connections>
+      </connection>
+      <column caption="Order ID" datatype="string" name="[Order ID]" role="dimension" type="nominal"/>
+      <column caption="Order Date" datatype="date" name="[Order Date]" role="dimension" type="nominal"/>
+      <column caption="Ship Date" datatype="date" name="[Ship Date]" role="dimension" type="nominal"/>
+      <column caption="Ship Mode" datatype="string" name="[Ship Mode]" role="dimension" type="nominal"/>
+      <column caption="Customer ID" datatype="string" name="[Customer ID]" role="dimension" type="nominal"/>
+      <column caption="Customer Name" datatype="string" name="[Customer Name]" role="dimension" type="nominal"/>
+      <column caption="Customer Segment" datatype="string" name="[Customer Segment]" role="dimension" type="nominal"/>
+      <column caption="Country" datatype="string" name="[Country]" role="dimension" type="nominal"/>
+      <column caption="City" datatype="string" name="[City]" role="dimension" type="nominal"/>
+      <column caption="State" datatype="string" name="[State]" role="dimension" type="nominal"/>
+      <column caption="Postal Code" datatype="string" name="[Postal Code]" role="dimension" type="nominal"/>
+      <column caption="Region" datatype="string" name="[Region]" role="dimension" type="nominal"/>
+      <column caption="Product ID" datatype="string" name="[Product ID]" role="dimension" type="nominal"/>
+      <column caption="Category" datatype="string" name="[Category]" role="dimension" type="nominal"/>
+      <column caption="Sub-Category" datatype="string" name="[Sub-Category]" role="dimension" type="nominal"/>
+      <column caption="Product Name" datatype="string" name="[Product Name]" role="dimension" type="nominal"/>
+      <column caption="Sales" datatype="real" name="[Sales]" role="measure" type="quantitative"/>
+      <column caption="Quantity" datatype="integer" name="[Quantity]" role="measure" type="quantitative"/>
+      <column caption="Discount" datatype="real" name="[Discount]" role="measure" type="quantitative"/>
+      <column caption="Profit" datatype="real" name="[Profit]" role="measure" type="quantitative"/>
+      <column caption="Cost Price" datatype="real" name="[Cost Price]" role="measure" type="quantitative"/>
+      <column caption="Unit Cost" datatype="real" name="[Unit Cost]" role="measure" type="quantitative"/>
+      <column caption="Profit Margin %" datatype="real" name="[Profit Margin %]" role="measure" type="quantitative"/>
+      <column caption="Fulfillment Days" datatype="integer" name="[Fulfillment Days]" role="measure" type="quantitative"/>
+      <column caption="Profit Status" datatype="string" name="[Profit Status]" role="dimension" type="nominal"/>
+      <column caption="Discount Tier" datatype="string" name="[Discount Tier]" role="dimension" type="nominal"/>
+      <column caption="Calc Profit Margin %" datatype="real" name="[Calculated_Profit_Margin]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM([Profit]) / SUM([Sales])"/>
+      </column>
+      <column caption="Calc Average Order Value" datatype="real" name="[Calculated_AOV]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM([Sales]) / COUNTD([Order ID])"/>
+      </column>
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name="KPI Cards">
+      <table>
+        <view>
+          <datasources/>
+        </view>
+      </table>
+    </worksheet>
+    <worksheet name="Monthly Sales &amp; Profit Trend">
+      <table>
+        <view>
+          <datasources/>
+        </view>
+      </table>
+    </worksheet>
+    <worksheet name="Regional Sales &amp; Profit">
+      <table>
+        <view>
+          <datasources/>
+        </view>
+      </table>
+    </worksheet>
+    <worksheet name="Category &amp; Sub-Category Matrix">
+      <table>
+        <view>
+          <datasources/>
+        </view>
+      </table>
+    </worksheet>
+    <worksheet name="Sales vs Profit Scatter">
+      <table>
+        <view>
+          <datasources/>
+        </view>
+      </table>
+    </worksheet>
+    <worksheet name="Customer Segment Performance">
+      <table>
+        <view>
+          <datasources/>
+        </view>
+      </table>
+    </worksheet>
+  </worksheets>
+  <dashboards>
+    <dashboard name="Retail Sales Performance Dashboard">
+      <style/>
+      <zones/>
+    </dashboard>
+  </dashboards>
+</workbook>
