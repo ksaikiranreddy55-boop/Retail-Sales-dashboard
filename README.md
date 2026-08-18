@@ -169,8 +169,8 @@ retail-sales-tableau-dashboard/
 
 1. **Clone the Repository**:
    ```bash
-   git clone https://github.com/your-username/retail-sales-tableau-dashboard.git
-   cd retail-sales-tableau-dashboard
+  git clone https://github.com/ksaikiranreddy55-boop/Retail-Sales-dashboard.git
+cd Retail-Sales-dashboard
    ```
 2. **Open in Tableau**:
    - Double-click `tableau/retail_sales_dashboard.twbx` to open directly in **Tableau Desktop** or **Tableau Reader**.
